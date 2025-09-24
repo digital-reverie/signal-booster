@@ -1,7 +1,7 @@
 # SignalBooster
 
 Reads a physician note (plain text **or** JSON with a configurable field path), extracts DME info, and POSTs the payload to an endpoint.
-Extraction can be done via **rule-based parsing** or an **LLM** (OpenAI).
+Extraction can be done via **rule-based parsing** ~~or an **LLM** (OpenAI)~~ not implemented fully.
 
 ---
 
@@ -135,16 +135,6 @@ All keys can be overridden by **env vars** or **CLI flags** (see below).
       "exertion": "exertion"
     }
   },
-
-  "OpenAI": {                      // (LLM mode)
-    "BaseUrl": "https://api.openai.com/v1",
-    "Model": "",
-    "ApiKey": "",
-    "ApiVersion": "",
-    "Temperature": 0.0,
-    "TimeoutSeconds": 30
-  },
-
   "Serilog": {
     "MinimumLevel": "Information",
     "WriteTo": [{ "Name": "Console" }]
@@ -158,10 +148,7 @@ All keys can be overridden by **env vars** or **CLI flags** (see below).
 SB_Input__Path=./note.json
 SB_Input__JsonFieldPath=data
 SB_Endpoint=https://example.invalid/DrExtract
-SB_Extraction__Mode=Llm
-SB_OpenAI__Model=gpt-5.0-mini
-# Prefer OPENAI_API_KEY (no SB_ prefix) for the key:
-OPENAI_API_KEY=sk-...
+SB_Extraction__Mode=Rule
 ```
 
 ### CLI options (annotated)
@@ -205,8 +192,7 @@ OPENAI_API_KEY=sk-...
 ## AI Usage
 
 * Used OpenAI tools to assist with tests, code review, and design brainstorming.
-* LLM extraction uses the OpenAI Responses API with `response_format: "json_object"`; results are deserialized into the `DmeExtract` POCO and normalized in code for safety.
-
+* ~~LLM extraction uses the OpenAI Responses API with `response_format: "json_object"`; results are deserialized into the `DmeExtract` POCO and normalized in code for safety.~~ not implemented fully
 ---
 
 ## Assumptions / Limitations
